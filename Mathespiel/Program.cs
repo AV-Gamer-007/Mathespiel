@@ -1,50 +1,144 @@
-﻿using System.Security;
-using System.Security.AccessControl;
-
-namespace Mathespiel
+﻿internal class Program
 {
-    internal class Program
+    private static void Main(string[] args)
     {
-        static void Main(string[] args)
+        List<Round> Spielerunden = [];
+
+
+
+        Console.BackgroundColor = ConsoleColor.DarkBlue;
+        Console.WriteLine("Bitte gebe deien Namen ein");
+
+        var name = Console.ReadLine();
+        var date = DateTime.UtcNow;
+
+        Console.WriteLine("----------------------------------------------------------------------");
+        Console.WriteLine($"Halllo {name?.ToUpper()} heute ist der {date}.Viel Spaß mit dem Spiel !");
+
+
+
+        string Spielmodus = $@"----------------------------------------------------------------------
+Schwierigkeitsgrad:
+Addition        (1)
+Subtrstion      (2)
+Multiplikation  (3)
+Division        (4)
+Exit            (x)
+----------------------------------------------------------------------";
+
+        Console.WriteLine(Spielmodus);
+
+
+        var Spielmodusauswahl = Console.ReadLine()?.Trim();
+
+        if (Spielmodusauswahl is "1")
         {
-            Console.BackgroundColor = ConsoleColor.DarkBlue;
-            Console.WriteLine("Bitte gebe deien Namen ein");
+            Additon();
+        }
+        else if (Spielmodusauswahl is "2")
+        {
+            Subtraktion();
+        }
+        else if (Spielmodusauswahl is "3")
+        {
+            Multiplikation();
+        }
+        else if (Spielmodusauswahl is "4")
+        {
+            Division();
+        }
+        else if (string.Equals(Spielmodusauswahl, "x", StringComparison.OrdinalIgnoreCase))
+        {
+            Console.WriteLine("Aufwiedersehen");
+        }
+        else
+        {
+            Console.WriteLine(Spielmodus);
+        }
+        Console.WriteLine("Gespielterunden:");
+        foreach (var s in Spielerunden)
+        {
+            Console.WriteLine(s);
+        }
 
-            var name = Console.ReadLine();
-            var date = DateTime.UtcNow;
-            Console.WriteLine("---------------------------------------------------------------");
-            Console.WriteLine($"Halllo {name.ToUpper()} heute ist der {date}.Viel Spaß mit dem Spiel !");
-
-            Console.WriteLine("---------------------------------------------------------------");
-            Console.WriteLine("Wähle den Schwierigkeitsgrad:");
-            Console.WriteLine("Einfach (1)");
-            Console.WriteLine("Mittel  (2)");
-            Console.WriteLine("Schwer  (3)");
-            Console.WriteLine("---------------------------------------------------------------");
-
-
-
-
-            string? cki = Console.ReadLine();
-            bool Auswahl = int.TryParse(cki, out int Spielmodus);
-            if (Auswahl)
+        void Additon()
+        {
+            Console.WriteLine("Spilemodus: Addition");
+            while (true)
             {
 
-                if (cki == ("1")) Console.WriteLine("Schwierigkeit: Einfach");
+                int Zahl1 = Random.Shared.Next(1, 100);
+                int Zahl2 = Random.Shared.Next(1, 100);
 
-                else if (cki == ("2")) Console.WriteLine("Schwierigkeit: Mittel");
+                var frage = $"{Zahl1} + {Zahl2}";
+                Console.WriteLine(frage);
+                var lösung = Console.ReadLine();
 
-                else if (cki == "3") Console.WriteLine("Schwiergigkeit: Schwer");
 
+                if (int.Parse(lösung) == Zahl1 + Zahl2)
+                {
+                    Console.WriteLine("Richtige Antwort");
+                    var RichtigeRunde = new Round(frage, lösung, true);
+                    Spielerunden.Add(RichtigeRunde);
+
+
+                }
+                else
+                {
+                    Console.WriteLine("Falsche Antwort");
+                    var FalscheRunde = new Round(frage, lösung, false);
+                    Spielerunden.Add(FalscheRunde);
+                    break;
+                }
             }
-            else
+
+
+
+        }
+
+        void Subtraktion()
+        {
+            Console.WriteLine("Spielmodus:Subtraktion");
+
+            while (true)
             {
-                Console.WriteLine("Ungültige Eingabe");
 
-            
+                int Zahl3 = Random.Shared.Next(1, 100);
+                int Zahl4 = Random.Shared.Next(1, 100);
 
-                
+
+                Console.WriteLine($"{Zahl3} - {Zahl4}");
+                var lösung = Console.ReadLine();
+
+                if (int.Parse(lösung) == Zahl3 - Zahl4)
+                {
+
+                    Console.WriteLine("Richtige Antwort");
+
+
+
+                }
+
+
+
+                else
+                {
+                    Console.WriteLine("Falsche Antwort");
+                    break;
+                }
             }
+        }
+
+        void Multiplikation()
+        {
+            Console.WriteLine("Spielmodus:Multiplikation");
+        }
+
+        void Division()
+        {
+            Console.WriteLine("Spielmodus: Division");
         }
     }
 }
+
+record Round(string Frage, string Antwort, bool Wahr);
