@@ -11,9 +11,11 @@ var date = DateTime.UtcNow;
 Console.WriteLine("----------------------------------------------------------------------");
 Console.WriteLine($"Hallo {name?.ToUpper()} heute ist der {date}.Viel Spaß mit dem Spiel !");
 
+var isRunning = true;
+while (isRunning)
+{
 
-
-string Spielmodus = $@"----------------------------------------------------------------------
+    string Spielmodus = $@"----------------------------------------------------------------------
 Schwierigkeitsgrad:
 Addition        (1)
 Subtrstion      (2)
@@ -22,36 +24,44 @@ Division        (4)
 Exit            (x)
 ----------------------------------------------------------------------";
 
-Console.WriteLine(Spielmodus);
-
-
-var Spielmodusauswahl = Console.ReadLine()?.Trim();
-
-if (Spielmodusauswahl is "1")
-{
-    Additon();
-}
-else if (Spielmodusauswahl is "2")
-{
-    Subtraktion();
-}
-else if (Spielmodusauswahl is "3")
-{
-    Multiplikation();
-}
-else if (Spielmodusauswahl is "4")
-{
-    Division();
-}
-else if (string.Equals(Spielmodusauswahl, "x", StringComparison.OrdinalIgnoreCase))
-{
-    Console.WriteLine("Aufwiedersehen");
-}
-else
-{
     Console.WriteLine(Spielmodus);
+
+
+    var Spielmodusauswahl = Console.ReadLine()?.Trim();
+
+
+    if (Spielmodusauswahl is "1")
+    {
+        Additon();
+    }
+    else if (Spielmodusauswahl is "2")
+    {
+        Subtraktion();
+    }
+    else if (Spielmodusauswahl is "3")
+    {
+        Multiplikation();
+    }
+    else if (Spielmodusauswahl is "4")
+    {
+        Division();
+    }
+    else if (string.Equals(Spielmodusauswahl, "x", StringComparison.OrdinalIgnoreCase))
+    {
+        
+        Console.WriteLine("Aufwiedersehen");
+        isRunning = false;
+    }
+    else
+    {
+        Console.WriteLine(Spielmodus);
+    }
+
+   
 }
+
 Console.WriteLine("Gespielterunden:");
+
 foreach (var s in Spielerunden)
 {
     Console.WriteLine(s);
@@ -60,6 +70,8 @@ foreach (var s in Spielerunden)
 void Additon()
 {
     Console.WriteLine("Spilemodus: Addition");
+    Console.WriteLine("Zurück ins Menü (x)");
+    Console.WriteLine("----------------------------------------------------------------------");
     while (true)
     {
 
@@ -78,7 +90,9 @@ void Additon()
                 var RichtigeRunde = new Round(frage, eingabe, true);
                 Spielerunden.Add(RichtigeRunde);
 
-            }else
+            }
+
+            else
             {
                 Console.WriteLine("Falsche Antwort");
                 var FalscheRunde2 = new Round(frage, eingabe, false);
@@ -88,19 +102,27 @@ void Additon()
             }
 
 
+        }else if (eingabe == "x")
+        {
+            Console.WriteLine("Wähle eine Spielmodus");
+            break;
         }
+
+
         else
         {
             Console.WriteLine("Falsche Eingabe");
+
         }
-        
+
 
 
     }
 
 
-
 }
+
+
 
 void Subtraktion()
 {
