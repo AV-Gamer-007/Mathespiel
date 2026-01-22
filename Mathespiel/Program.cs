@@ -9,7 +9,7 @@ var name = Console.ReadLine();
 var date = DateTime.UtcNow;
 
 Console.WriteLine("----------------------------------------------------------------------");
-Console.WriteLine($"Halllo {name?.ToUpper()} heute ist der {date}.Viel Spaß mit dem Spiel !");
+Console.WriteLine($"Hallo {name?.ToUpper()} heute ist der {date}.Viel Spaß mit dem Spiel !");
 
 
 
@@ -68,24 +68,34 @@ void Additon()
 
         var frage = $"{Zahl1} + {Zahl2}";
         Console.WriteLine(frage);
-        var lösung = Console.ReadLine();
 
-
-        if (int.Parse(lösung) == Zahl1 + Zahl2)
+        var eingabe = Console.ReadLine();
+        if (int.TryParse(eingabe, out int lösung))
         {
-            Console.WriteLine("Richtige Antwort");
-            var RichtigeRunde = new Round(frage, lösung, true);
-            Spielerunden.Add(RichtigeRunde);
+            if (lösung == Zahl1 + Zahl2)
+            {
+                Console.WriteLine("Richtige Antwort");
+                var RichtigeRunde = new Round(frage, eingabe, true);
+                Spielerunden.Add(RichtigeRunde);
+
+            }else
+            {
+                Console.WriteLine("Falsche Antwort");
+                var FalscheRunde2 = new Round(frage, eingabe, false);
+                Spielerunden.Add(FalscheRunde2);
+
+                break;
+            }
 
 
         }
         else
         {
-            Console.WriteLine("Falsche Antwort");
-            var FalscheRunde = new Round(frage, lösung, false);
-            Spielerunden.Add(FalscheRunde);
-            break;
+            Console.WriteLine("Falsche Eingabe");
         }
+        
+
+
     }
 
 
@@ -158,13 +168,6 @@ void Multiplikation()
 
 
 
-
-
-
-
-
-
-
             break;
         }
     }
@@ -173,9 +176,46 @@ void Multiplikation()
 void Division()
 {
     Console.WriteLine("Spielmodus: Division");
+    while (true)
+    {
+        int divisor = Random.Shared.Next(1, 11);
+        int quotient = Random.Shared.Next(1, 11);
+
+        int Zahl5 = divisor * quotient;
+        int Zahl6 = divisor;
+
+        var frage = $"{Zahl5} / {Zahl6}";
+        Console.WriteLine(frage);
+
+        var eingabe = Console.ReadLine();
+        if (int.TryParse(eingabe, out int lösung))
+        {
+            if (lösung == Zahl5 / Zahl6)
+            {
+                Console.WriteLine("Richtige Antwort ");
+                var RichtigeRunde = new Round(frage, eingabe, true);
+                Spielerunden.Add(RichtigeRunde);
+            }
+            else
+            {
+                Console.WriteLine("Falsche Antwort");
+                var FalscheRunde2 = new Round(frage, eingabe, false);
+                Spielerunden.Add(FalscheRunde2);
+
+                break;
+            }
+
+
+        }
+        else
+        {
+            Console.WriteLine("Falsche Eingabe");
+        }
+
+
+    }
+
 }
-
-
 
 
 
