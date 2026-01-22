@@ -105,8 +105,6 @@ void Additon()
 void Subtraktion()
 {
     Console.WriteLine("Spielmodus:Subtraktion");
-
-
     while (true)
     {
 
@@ -115,32 +113,43 @@ void Subtraktion()
 
         var frage = $"{Zahl1} - {Zahl2}";
         Console.WriteLine(frage);
-        var lösung = Console.ReadLine();
 
-
-        if (int.Parse(lösung) == Zahl1 - Zahl2)
+        var eingabe = Console.ReadLine();
+        if (int.TryParse(eingabe, out int lösung))
         {
-            Console.WriteLine("Richtige Antwort");
-            var RichtigeRunde = new Round(frage, lösung, true);
-            Spielerunden.Add(RichtigeRunde);
+            if (lösung == Zahl1 - Zahl2)
+            {
+                Console.WriteLine("Richtige Antwort");
+                var RichtigeRunde = new Round(frage, eingabe, true);
+                Spielerunden.Add(RichtigeRunde);
+
+            }
+            else
+            {
+                Console.WriteLine("Falsche Antwort");
+                var FalscheRunde2 = new Round(frage, eingabe, false);
+                Spielerunden.Add(FalscheRunde2);
+
+                break;
+            }
 
 
         }
         else
         {
-            Console.WriteLine("Falsche Antwort");
-            var FalscheRunde = new Round(frage, lösung, false);
-            Spielerunden.Add(FalscheRunde);
-            break;
+            Console.WriteLine("Falsche Eingabe");
         }
+
+
+
     }
+
+
 }
 
 void Multiplikation()
 {
     Console.WriteLine("Spielmodus:Multiplikation");
-
-
     while (true)
     {
 
@@ -149,28 +158,37 @@ void Multiplikation()
 
         var frage = $"{Zahl1} * {Zahl2}";
         Console.WriteLine(frage);
-        var lösung = Console.ReadLine();
 
-
-        if (int.Parse(lösung) == Zahl1 * Zahl2)
+        var eingabe = Console.ReadLine();
+        if (int.TryParse(eingabe, out int lösung))
         {
-            Console.WriteLine("Richtige Antwort");
-            var RichtigeRunde = new Round(frage, lösung, true);
-            Spielerunden.Add(RichtigeRunde);
+            if (lösung == Zahl1 * Zahl2)
+            {
+                Console.WriteLine("Richtige Antwort");
+                var RichtigeRunde = new Round(frage, eingabe, true);
+                Spielerunden.Add(RichtigeRunde);
+
+            }
+            else
+            {
+                Console.WriteLine("Falsche Antwort");
+                var FalscheRunde2 = new Round(frage, eingabe, false);
+                Spielerunden.Add(FalscheRunde2);
+
+                break;
+            }
 
 
         }
         else
         {
-            Console.WriteLine("Falsche Antwort");
-            var FalscheRunde = new Round(frage, lösung, false);
-            Spielerunden.Add(FalscheRunde);
-
-
-
-            break;
+            Console.WriteLine("Falsche Eingabe");
         }
+
+
+
     }
+
 }
 
 void Division()
@@ -216,12 +234,5 @@ void Division()
     }
 
 }
-
-
-
-
-
-
-
 
 record Round(string Frage, string Antwort, bool Wahr);
