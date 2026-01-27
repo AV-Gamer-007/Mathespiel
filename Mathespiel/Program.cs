@@ -9,38 +9,27 @@ public class Program
 {
     private static void Main(string[] args)
     {
+       var spiel = new Spiel();
+        spiel.Start();
+        return;
         List<Round> gameRound = [];
 
-        Console.BackgroundColor = ConsoleColor.DarkBlue;
-        Console.WriteLine("Bitte gebe deien Namen ein");
-
-        var name = Console.ReadLine();
-        var date = DateTime.UtcNow;
-
-        Console.WriteLine("----------------------------------------------------------------------");
-        Console.WriteLine($"Willkommen {name?.ToUpper()} heute ist der {date}.Viel Spaß mit dem Spiel");
-
-        Stopwatch swAddition = new Stopwatch();
+       
         Stopwatch swSubtraktion = new Stopwatch();
         Stopwatch swMultiplikation = new Stopwatch();
         Stopwatch swDivision = new Stopwatch();
 
-
         var isRunning = true;
 
-        Highscore? highscoreAddition = null;
-
-
+      
         Highscore? highscoreSubtraktion = null;
 
         Highscore? highscoreMultiplikation = null;
 
         Highscore? highscoreDivision = null;
 
-
-
-
         while (isRunning)
+
         {
 
             const string spielmodus = $@"----------------------------------------------------------------------
@@ -58,24 +47,7 @@ Exit            (X)
 
             if (gameModeSelection is "1")
             {
-                Console.WriteLine(@"----------------------------------------------------------------------");
-                Console.WriteLine("Schwierigkeitgrad:");
-                Console.WriteLine(" Easy         (E)");
-                Console.WriteLine(" Hard         (Q)");
-                Console.WriteLine(" Extrem       (T)");
-                Console.WriteLine("----------------------------------------------------------------------");
-                var difficulti = Console.ReadLine()?.Trim();
-
-                if (string.Equals(difficulti, "E", StringComparison.OrdinalIgnoreCase))
-                    AdditonEasy();
-                else if (string.Equals(difficulti, "Q", StringComparison.OrdinalIgnoreCase))
-                {
-                    AdditonHard();
-                }
-                else if (string.Equals(difficulti, "T", StringComparison.OrdinalIgnoreCase))
-                {
-                    AdditonExtrem();
-                }
+               
 
             }
             else if (gameModeSelection is "2")
@@ -141,7 +113,7 @@ Exit            (X)
             else if (string.Equals(gameModeSelection, "h", StringComparison.OrdinalIgnoreCase))
             {
                 Console.WriteLine("----------------------------------------------------------------------");
-                Console.WriteLine($"Dein Highscore  Addition:        {highscoreAddition?.Score ?? 0} Richtig  {highscoreAddition?.TimeToSolve.TotalSeconds ?? 0:F2} sekunden ");
+               // Console.WriteLine($"Dein Highscore  Addition:        {highscoreAddition?.Score ?? 0} Richtig  {highscoreAddition?.TimeToSolve.TotalSeconds ?? 0:F2} sekunden ");
                 Console.WriteLine($"Dein Highscore  Subtraktion:     {highscoreSubtraktion?.Score ?? 0} Richtig {highscoreSubtraktion?.TimeToSolve.TotalSeconds ?? 0:F2} sekunden ");
                 Console.WriteLine($"Dein Highscore  Multiplikation:  {highscoreMultiplikation?.Score ?? 0} Richtig {highscoreMultiplikation?.TimeToSolve.TotalSeconds ?? 0:F2} sekunden ");
                 Console.WriteLine($"Dein Highscore  Division:        {highscoreDivision?.Score ?? 0} Richtig {highscoreDivision?.TimeToSolve.TotalSeconds ?? 0:F2} sekunden ");
@@ -154,267 +126,6 @@ Exit            (X)
             {
                 Console.WriteLine("Falsche eingabe");
             } // Falsche eingabe text 
-
-        }
-
-        void AdditonEasy()
-        {
-
-            int scoreAddition = 0;
-            List<int> correctAnswers = new List<int>();
-
-            swAddition.Restart();
-
-            Console.WriteLine("Spilemodus: Addition(Easy");
-            Console.WriteLine("Zurück ins Menü (x)");
-            Console.WriteLine("----------------------------------------------------------------------");
-            while (true)
-            {
-
-                int randomNummber1 = Random.Shared.Next(1, 21);
-                int radomNummber2 = Random.Shared.Next(1, 21);
-
-                var question = $"{randomNummber1} + {radomNummber2}";
-                Console.WriteLine(question);
-
-                var input = Console.ReadLine();
-                if (int.TryParse(input, out int answer))
-                {
-                    if (answer == randomNummber1 + radomNummber2)
-                    {
-                        Console.WriteLine("Richtige Antwort");
-
-                        scoreAddition++;
-
-                        var correctRound = new Round(question, input, true, Modus.Addition);
-                        gameRound.Add(correctRound);
-
-                    }
-
-                    else
-                    {
-                        Console.WriteLine("Falsche Antwort");
-                        Console.WriteLine("----------------------------------------------------------------------");
-                        var wrongRound = new Round(question, input, false, Modus.Addition);
-                        gameRound.Add(wrongRound);
-
-                        swAddition.Stop();
-                        Console.WriteLine($"Dauer :{swAddition.Elapsed.TotalSeconds}sekunden ");
-
-                        //Highscore
-                        if ((highscoreAddition?.Score ?? 0) < scoreAddition)
-                        {
-                            highscoreAddition = new Highscore(scoreAddition, swAddition.Elapsed);
-                            Console.WriteLine("Neuer Highscore");
-
-
-                        }
-
-                        Console.WriteLine($"Richtige Antworten: {scoreAddition}");
-                        Console.WriteLine("----------------------------------------------------------------------");
-
-
-                        foreach (var s in gameRound)
-                        {
-                            Console.WriteLine(s);
-                        }
-
-                        break;
-                    }
-
-
-                }
-                else if (input == "x")
-                {
-                    Console.WriteLine("Wähle eine Spielmodus");
-                    break;
-                }
-
-
-                else
-                {
-                    Console.WriteLine("Falsche Eingabe");
-
-                }
-
-
-
-            }
-
-
-        }
-        void AdditonHard()
-        {
-
-            int scoreAddition = 0;
-            List<int> correctAnswers = new List<int>();
-
-            swAddition.Start();
-
-            Console.WriteLine("Spilemodus: Addition(Hard)");
-            Console.WriteLine("Zurück ins Menü (x)");
-            Console.WriteLine("----------------------------------------------------------------------");
-            while (true)
-            {
-
-                int randomNummber1 = Random.Shared.Next(1, 101);
-                int radomNummber2 = Random.Shared.Next(1, 101);
-
-                var question = $"{randomNummber1} + {radomNummber2}";
-                Console.WriteLine(question);
-
-                var input = Console.ReadLine();
-                if (int.TryParse(input, out int answer))
-                {
-                    if (answer == randomNummber1 + radomNummber2)
-                    {
-                        Console.WriteLine("Richtige Antwort");
-                        scoreAddition++;
-
-
-
-
-                        var correctRound = new Round(question, input, true, Modus.Addition);
-                        gameRound.Add(correctRound);
-
-                    }
-
-                    else
-                    {
-                        Console.WriteLine("Falsche Antwort");
-                        var wrongRound = new Round(question, input, false, Modus.Addition);
-                        gameRound.Add(wrongRound);
-
-                        swAddition.Stop();
-                        Console.WriteLine($"Dauer :{swAddition.Elapsed.TotalSeconds} sekunden ");
-
-                        if ((highscoreAddition?.Score ?? 0) < scoreAddition)
-                        {
-                            highscoreAddition = new Highscore(scoreAddition, swAddition.Elapsed);
-                            Console.WriteLine("Neuer Highscore");
-                        }
-
-                        //Runden Verlauf 
-
-                        Console.WriteLine($"Richtige Antworten: {scoreAddition}");
-                        Console.WriteLine("----------------------------------------------------------------------");
-
-                        foreach (var s in gameRound)
-                        {
-                            Console.WriteLine(s);
-                        }
-
-
-
-                        break;
-                    }
-
-
-                }
-                else if (input == "x")
-                {
-                    Console.WriteLine("Wähle eine Spielmodus");
-                    break;
-                }
-
-
-                else
-                {
-                    Console.WriteLine("Falsche Eingabe");
-
-                }
-
-
-
-            }
-
-
-        }
-        void AdditonExtrem()
-        {
-
-            int scoreAddition = 0;
-            List<int> correctAnswers = new List<int>();
-
-            swAddition.Start();
-
-            Console.WriteLine("Spilemodus: Addition(Extrem)");
-            Console.WriteLine("Zurück ins Menü (x)");
-            Console.WriteLine("----------------------------------------------------------------------");
-            while (true)
-            {
-
-                int randomNummber1 = Random.Shared.Next(1, 1001);
-                int radomNummber2 = Random.Shared.Next(1, 1001);
-
-                var question = $"{randomNummber1} + {radomNummber2}";
-                Console.WriteLine(question);
-
-                var input = Console.ReadLine();
-                if (int.TryParse(input, out int answer))
-                {
-                    if (answer == randomNummber1 + radomNummber2)
-                    {
-                        Console.WriteLine("Richtige Antwort");
-                        scoreAddition++;
-
-
-
-
-                        var correctRound = new Round(question, input, true, Modus.Addition);
-                        gameRound.Add(correctRound);
-
-                    }
-
-                    else
-                    {
-                        Console.WriteLine("Falsche Antwort");
-                        var wrongRound = new Round(question, input, false, Modus.Addition);
-                        gameRound.Add(wrongRound);
-
-                        swAddition.Stop();
-                        Console.WriteLine($"Dauer :{swAddition.Elapsed.TotalSeconds} sekunden ");
-
-                        if ((highscoreAddition?.Score ?? 0) < scoreAddition)
-                        {
-                            highscoreAddition = new Highscore(scoreAddition, swAddition.Elapsed);
-                            Console.WriteLine("Neuer Highscore");
-                        }
-
-                        //Runden Verlauf 
-
-                        Console.WriteLine($"Richtige Antworten: {scoreAddition}");
-                        Console.WriteLine("----------------------------------------------------------------------");
-
-                        foreach (var s in gameRound)
-                        {
-                            Console.WriteLine(s);
-                        }
-
-
-
-                        break;
-                    }
-
-
-                }
-                else if (input == "x")
-                {
-                    Console.WriteLine("Wähle eine Spielmodus");
-                    break;
-                }
-
-
-                else
-                {
-                    Console.WriteLine("Falsche Eingabe");
-
-                }
-
-
-
-            }
-
 
         }
 
@@ -895,11 +606,4 @@ Exit            (X)
 
         }
     }
-}
-
-record Round(string question, string answer, bool Correct, Modus RoundMode);
-public enum Modus
-{
-    Addition, Subtraktion, Multiplikation, Divison
-
 }
