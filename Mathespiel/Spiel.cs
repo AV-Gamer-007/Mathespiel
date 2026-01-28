@@ -8,7 +8,7 @@ namespace Mathespiel;
 
 internal class Spiel
 {
-    private Dictionary<Type, Highscore> Highscores = [];
+    private readonly Dictionary<Type, Highscore> Highscores = [];
 
     private string? _name;
     private DateTime _date;
@@ -26,9 +26,19 @@ internal class Spiel
         while (true)
         {
             var gameMode = SelectGameMode();
-            gameMode?.Start();
+            if (gameMode == null)
+            {
+                break;
+            }
+            gameMode.Start();
+
             while (true)
             {
+                if (!gameMode.HasNextGame())
+                {
+                    break;
+                }
+
                 var currentHighscore = Highscores.GetValueOrDefault(gameMode.GetType());
                 var gamehighscore = gameMode.NextGame(currentHighscore);
                 if (gamehighscore != null)
@@ -40,7 +50,7 @@ internal class Spiel
 
     }
 
-    private Gamemode? SelectGameMode()
+    public Gamemode? SelectGameMode()
     {
         const string spielmodus = $@"----------------------------------------------------------------------
 Schwierigkeitsgrad:
@@ -51,17 +61,43 @@ Division        (4)
 Highscore       (H)
 Exit            (X)
 ----------------------------------------------------------------------";
-
-        Console.WriteLine(spielmodus);
-        var gameModeSelection = Console.ReadLine()?.Trim();
-
-        if (gameModeSelection is "1")
+        while (true)
         {
-            return new Addition();
+            Console.WriteLine(spielmodus);
+            var gameModeSelection = Console.ReadLine()?.Trim().ToLower();
+
+            if (gameModeSelection is "1")
+            {
+                return new Addition();
+
+            }
+            else if (gameModeSelection is "2")
+            {
+                return new Subtraktion();
+            }
+            else if (gameModeSelection is "3")
+            {
+                return new Multiplikation();
+            }else if (gameModeSelection is "4")
+            {
+                return new Division();
+            }
+            else if (gameModeSelection is "h")
+            {
+                return new ShowHighscore(Highscores);
+            }
+            else if (gameModeSelection is "x")
+            {
+                Shutdown();
+            }
 
         }
 
 
-        return null;
+    }
+    public static void Shutdown()
+    {
+        Console.WriteLine("Aufwiedersehen");
+        Environment.Exit(0);
     }
 }

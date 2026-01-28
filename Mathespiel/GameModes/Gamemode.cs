@@ -8,7 +8,7 @@ namespace Mathespiel.GameModes;
 
 internal abstract class Gamemode
 {
-    protected abstract HashSet<string> SupportedSelections { get; }
+    protected virtual HashSet<string> SupportedSelections { get; } = [];
     public int CurrentScore { get; }
     protected List<Round> gameRound = [];
     protected Stopwatch Timer = new Stopwatch();
@@ -22,23 +22,50 @@ internal abstract class Gamemode
 
 
         OutputDifficlutySelection();
-        var selection = Console.ReadLine()?.Trim();
+        var selection = MakeSelection();
 
-        while (selection is null || !SupportedSelections.Contains(selection, EqualityComparer<string>.Create((x, y) => string.Equals(x, y, StringComparison.OrdinalIgnoreCase))))
+        while (!ValidateSelection(selection))
         {
             Console.WriteLine($"Eingabe {selection}  ist nich gültig");
-            selection = Console.ReadLine()?.Trim();
+            selection = MakeSelection();
 
         }
         _selection = selection;
+
+        
     }   
+    private bool ValidateSelection(string? selection)
+    {
+        if (SupportedSelections.Count is 0 )
+        {
+            return true;
+        }
+        if (selection is null)
+        {
 
+            return false;
+        }
+        return SupportedSelections.Contains(selection, EqualityComparer<string>.Create((x, y) => string.Equals(x, y, StringComparison.OrdinalIgnoreCase)));
+    }
 
-    internal abstract Highscore? NextGame(Highscore? currentHighScore);
+    internal virtual Highscore? NextGame(Highscore? currentHighScore)
+    {
+        return null;
+    }
 
-    
-    protected abstract void OutputDifficlutySelection();
+    protected virtual void OutputDifficlutySelection()
+    {
 
+    }
+
+    internal abstract bool HasNextGame();
+
+    protected virtual string? MakeSelection()
+    {
+        return Console.ReadLine()?.Trim();
+    }
 
 
 }
+
+

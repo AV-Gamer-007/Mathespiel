@@ -12,6 +12,7 @@ public class Program
        var spiel = new Spiel();
         spiel.Start();
         return;
+        
         List<Round> gameRound = [];
 
        
@@ -60,13 +61,7 @@ Exit            (X)
                 var difficulti = Console.ReadLine()?.Trim();
 
 
-                if (string.Equals(difficulti, "E", StringComparison.OrdinalIgnoreCase))
-                    SubtraktionEasy();
-
-                else if (string.Equals(difficulti, "Q", StringComparison.OrdinalIgnoreCase))
-                {
-                    SubtraktionHard();
-                }
+             
             }
             else if (gameModeSelection is "3")
             {
@@ -129,165 +124,6 @@ Exit            (X)
 
         }
 
-        void SubtraktionEasy()
-        {
-            int scoreSubtraktion = 0;
-            List<int> correctAnwser = new List<int>();
-
-            swSubtraktion.Start();
-
-            Console.WriteLine("Spielmodus:Subtraktion(Easy)");
-            Console.WriteLine("Zurück ins Menü (x)");
-            Console.WriteLine("----------------------------------------------------------------------");
-
-            while (true)
-            {
-
-                int randomNummber1 = Random.Shared.Next(1, 100);
-                int randomNummber2 = Random.Shared.Next(1, randomNummber1);
-
-                var question = $"{randomNummber1} - {randomNummber2}";
-                Console.WriteLine(question);
-
-                var input = Console.ReadLine();
-                if (int.TryParse(input, out int answer))
-                {
-                    if (answer == randomNummber1 - randomNummber2)
-                    {
-                        Console.WriteLine("Richtige Antwort");
-                        scoreSubtraktion++;
-                        var correctRound = new Round(question, input, true, Modus.Subtraktion);
-                        gameRound.Add(correctRound);
-
-                    }
-                    else
-                    {
-                        Console.WriteLine("Falsche Antwort");
-                        var wrongAnswer = new Round(question, input, false, Modus.Subtraktion);
-                        gameRound.Add(wrongAnswer);
-
-                        swSubtraktion.Stop();
-                        Console.WriteLine($"Dauer :{swSubtraktion.Elapsed.TotalSeconds} sekunden ");
-
-                        if ((highscoreSubtraktion?.Score ?? 0) < scoreSubtraktion)
-                        {
-                            highscoreSubtraktion = new Highscore(scoreSubtraktion, swSubtraktion.Elapsed);
-                            Console.WriteLine("Neuer Highscore");
-                        }
-
-
-                        //Runden Verlauf
-                        Console.WriteLine($"Richtige Antworten: {scoreSubtraktion}");
-                        Console.WriteLine("----------------------------------------------------------------------");
-
-                        foreach (var s in gameRound)
-                        {
-                            Console.WriteLine(s);
-                        }
-
-
-
-                        break;
-                    }
-
-
-                }
-                else if (input == "x")
-                {
-                    Console.WriteLine("Wähle eine Spielmodus");
-                    break;
-                }
-                else
-                {
-                    Console.WriteLine("Falsche Eingabe");
-                }
-
-
-
-            }
-
-
-        }
-        void SubtraktionHard()
-        {
-            int scoreSubtraktion = 0;
-            List<int> correctAnwser = new List<int>();
-
-            swSubtraktion.Start();
-
-            Console.WriteLine("Spielmodus:Subtraktion(Hard");
-            Console.WriteLine("Zurück ins Menü (x)");
-            Console.WriteLine("----------------------------------------------------------------------");
-
-            while (true)
-            {
-
-                int randomNummber1 = Random.Shared.Next(1, 1000);
-                int randomNummber2 = Random.Shared.Next(1, randomNummber1);
-
-                var question = $"{randomNummber1} - {randomNummber2}";
-                Console.WriteLine(question);
-
-                var input = Console.ReadLine();
-                if (int.TryParse(input, out int answer))
-                {
-                    if (answer == randomNummber1 - randomNummber2)
-                    {
-                        Console.WriteLine("Richtige Antwort");
-                        scoreSubtraktion++;
-                        var correctRound = new Round(question, input, true, Modus.Subtraktion);
-                        gameRound.Add(correctRound);
-
-                    }
-                    else
-                    {
-                        Console.WriteLine("Falsche Antwort");
-                        var wrongAnswer = new Round(question, input, false, Modus.Subtraktion);
-                        gameRound.Add(wrongAnswer);
-
-                        swSubtraktion.Stop();
-                        Console.WriteLine($"Dauer :{swSubtraktion.Elapsed.TotalSeconds} sekunden ");
-
-                        if ((highscoreSubtraktion?.Score ?? 0) < scoreSubtraktion)
-                        {
-                            highscoreSubtraktion = new Highscore(scoreSubtraktion, swSubtraktion.Elapsed);
-                            Console.WriteLine("Neuer Highscore");
-                        }
-
-
-
-                        //Runden Verlauf
-                        Console.WriteLine($"Richtige Antworten: {scoreSubtraktion}");
-                        Console.WriteLine("----------------------------------------------------------------------");
-
-                        foreach (var s in gameRound)
-                        {
-                            Console.WriteLine(s);
-                        }
-
-
-
-                        break;
-                    }
-
-
-                }
-                else if (input == "x")
-                {
-                    Console.WriteLine("Wähle eine Spielmodus");
-                    break;
-                }
-                else
-                {
-                    Console.WriteLine("Falsche Eingabe");
-                }
-
-
-
-            }
-
-
-        }
 
         void MultiplikationEasy()
         {
@@ -295,7 +131,7 @@ Exit            (X)
             List<int> correctAnswer = new List<int>();
 
             swMultiplikation.Start();
-
+            Console.WriteLine("----------------------------------------------------------------------");
             Console.WriteLine("Spielmodus:Multiplikation(Easy)");
             Console.WriteLine("Zurück ins Menü (x)");
             Console.WriteLine("----------------------------------------------------------------------");
@@ -331,7 +167,7 @@ Exit            (X)
 
                         if ((highscoreMultiplikation?.Score ?? 0) < scoreMultiplikation)
                         {
-                            highscoreMultiplikation = new Highscore(scoreMultiplikation, swMultiplikation.Elapsed);
+                            highscoreMultiplikation = new Highscore(scoreMultiplikation, swMultiplikation.Elapsed, Modus.Addition);
                         }
 
 
@@ -370,7 +206,7 @@ Exit            (X)
         {
             int scoreMultiplikation = 0;
             List<int> correctAnswer = new List<int>();
-
+            Console.WriteLine("----------------------------------------------------------------------");
             Console.WriteLine("Spielmodus:Multiplikation(Hard)");
             Console.WriteLine("Zurück ins Menü (x)");
             Console.WriteLine("----------------------------------------------------------------------");
@@ -409,7 +245,7 @@ Exit            (X)
 
                         if ((highscoreMultiplikation?.Score ?? 0) < scoreMultiplikation)
                         {
-                            highscoreMultiplikation = new Highscore(scoreMultiplikation, swMultiplikation.Elapsed);
+                            highscoreMultiplikation = new Highscore(scoreMultiplikation, swMultiplikation.Elapsed, Modus.Addition);
                         }
 
 
@@ -475,13 +311,13 @@ Exit            (X)
                     {
                         Console.WriteLine("Richtige Antwort ");
                         scoreDivision++;
-                        var corectRound = new Round(question, input, true, Modus.Divison);
+                        var corectRound = new Round(question, input, true, Modus.Division);
                         gameRound.Add(corectRound);
                     }
                     else
                     {
                         Console.WriteLine("Falsche Antwort");
-                        var wrongRound = new Round(question, input, false, Modus.Divison);
+                        var wrongRound = new Round(question, input, false, Modus.Division);
                         gameRound.Add(wrongRound);
 
                         swDivision.Stop();
@@ -490,7 +326,7 @@ Exit            (X)
 
                         if ((highscoreDivision?.Score ?? 0) < scoreDivision)
                         {
-                            highscoreDivision = new Highscore(scoreDivision, swDivision.Elapsed);
+                            highscoreDivision = new Highscore(scoreDivision, swDivision.Elapsed, Modus.Division);
                         }
 
 
@@ -540,7 +376,7 @@ Exit            (X)
                 int divisor = Random.Shared.Next(1, 21);
                 int quotient = Random.Shared.Next(1, 21);
 
-                swDivision.Start();
+                
 
                 int randomNummber1 = divisor * quotient;
                 int randomNummber2 = divisor;
@@ -555,13 +391,13 @@ Exit            (X)
                     {
                         Console.WriteLine("Richtige Antwort ");
                         scoreDivision++;
-                        var corectRound = new Round(question, input, true, Modus.Divison);
+                        var corectRound = new Round(question, input, true, Modus.Division);
                         gameRound.Add(corectRound);
                     }
                     else
                     {
                         Console.WriteLine("Falsche Antwort");
-                        var wrongRound = new Round(question, input, false, Modus.Divison);
+                        var wrongRound = new Round(question, input, false, Modus.Division);
                         gameRound.Add(wrongRound);
 
                         swDivision.Stop();
@@ -569,7 +405,7 @@ Exit            (X)
 
                         if ((highscoreDivision?.Score ?? 0) < scoreDivision)
                         {
-                            highscoreDivision = new Highscore(scoreDivision, swDivision.Elapsed);
+                            highscoreDivision = new Highscore(scoreDivision, swDivision.Elapsed, Modus.Division);
                         }
 
 

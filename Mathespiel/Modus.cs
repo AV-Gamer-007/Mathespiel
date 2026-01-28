@@ -2,6 +2,6 @@
 
 public enum Modus
 {
-    Addition, Subtraktion, Multiplikation, Divison
+    Addition, Subtraktion, Multiplikation, Division
 
 }
