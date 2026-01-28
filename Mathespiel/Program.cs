@@ -11,9 +11,6 @@ public class Program
     {
         var spiel = new Spiel();
         spiel.Start();
-        return;
-
-        List<Round> gameRound = [];
-
+        
     }
 }
